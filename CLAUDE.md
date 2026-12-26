@@ -34,8 +34,8 @@
 ## Work
 
 - The source lives on cobranch.app, in `kfirs/octomaton`. Every change is a branch there. Cobranch merges it into
-  `main` once jobs `ci/go`, `ci/manifests`, `images`, `links` and `pages` of `cobranch.yaml` pass and someone other than its
-  pusher approves it.
+  `main` once jobs `ci/go`, `ci/manifests`, `images`, `links` and `pages` of `cobranch.yaml` pass, someone other than its
+  pusher approves it and an issue is linked to it.
   GitHub's `arikkfir-org/octomaton` is a read-only mirror: never push there, and never open pull requests there
   (`docs/octomaton/designs/repository.mdx`).
 - Issues live on cobranch.app, in organization `kfirs`, key `KFIRS`; a large task is an epic
