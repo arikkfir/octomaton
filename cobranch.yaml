@@ -2,13 +2,14 @@
 # (docs/octomaton/designs/repository.mdx). GitHub's arikkfir-org/octomaton is a read-only mirror of this repository.
 #
 # What a merge into main needs: the five jobs passing on the branch's head, and one approval of it by a person or an
-# agent other than whoever pushed or authored it.
+# agent other than whoever pushed or authored it. The branch is linked to an issue, too.
 branches:
   main:
     requires:
       annotations: [ci/go, ci/manifests, images, links, pages]
       reviews:
         approvals: 1
+      linkedIssue: true
 jobs:
   # Vet, test with the race detector, and build, as the
   # Makefile does. Go's caches go to /tmp: the run's user can't write the image's GOPATH. The checkout belongs to

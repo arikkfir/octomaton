@@ -38,10 +38,8 @@
   pusher approves it.
   GitHub's `arikkfir-org/octomaton` is a read-only mirror: never push there, and never open pull requests there
   (`docs/octomaton/designs/repository.mdx`).
-- Large tasks run as Linear projects (https://docs.dev.kfirs.com/CONTRIBUTING.md, "Projects"): suggest one to your
-  person and create it once they agree; one issue per slice, however many pull requests it takes; slices preferably
-  self-contained and deployable on their own; keep the project's status current, with an update at each milestone or
-  significant change.
+- Issues live on cobranch.app, in organization `kfirs`, key `KFIRS`; a large task is an epic
+  (https://docs.dev.kfirs.com/CONTRIBUTING.md, "Issues").
 - Tekton files, the examples in the docs included, stay short and composed, as
   `docs/octomaton/designs/tekton-files.mdx` says ("Writing the files"). A change to a long, inlined file splits what
   it touches.
