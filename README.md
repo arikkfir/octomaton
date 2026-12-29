@@ -1,9 +1,13 @@
 # Octomaton
 
-Octomaton replaces GitHub Actions for the `arikkfir-org` organization. A GitHub App sends every webhook to
-Octomaton (running in GKE); Octomaton reads the repository's root `.octomaton.yaml` and the organization pipelines its
-owner declares in its organization repository, creates the Tekton `PipelineRun`s it maps the event to, and reports each
-run back to GitHub as a check run.
+Octomaton is a general-purpose, self-hosted replacement for GitHub Actions. It runs in your own Kubernetes cluster, for
+the GitHub users and organizations you choose, and its pipelines are plain [Tekton](https://tekton.dev) rather than
+GitHub Actions workflows.
+
+A GitHub App that you create sends every webhook to Octomaton. Octomaton reads the repository's root `.octomaton.yaml`
+and the organization pipelines its owner declares in its organization repository, creates the Tekton `PipelineRun`s it
+maps the event to, and reports each run back to GitHub as a check run. To run it in your cluster, start with
+[installing Octomaton](docs/octomaton/installation.mdx).
 
 Octomaton is **application-agnostic**: it knows nothing about what a repository builds, its language or layout. The
 only repository files it reads are `.octomaton.yaml` (the repository's own, and the one in its owner's organization
@@ -733,15 +737,15 @@ Run locally against a cluster (the current `KUBECONFIG` context):
 
 ```bash
 export OCTOMATON_GITHUB_APP_ID=123456 OCTOMATON_GITHUB_PRIVATE_KEY="$(cat app.pem)" OCTOMATON_GITHUB_WEBHOOK_SECRET=… \
-  OCTOMATON_GITHUB_ALLOWED_OWNERS=arikkfir-org
+  OCTOMATON_GITHUB_ALLOWED_OWNERS=octocat
 go run ./cmd/octomaton
 ```
 
 Run the step logs server locally, as your Application Default Credentials (`gcloud auth application-default login`):
 
 ```bash
-export OCTOMATON_LOGS_VIEW=projects/arikkfir/locations/global/buckets/_Default/views/_Default \
-  OCTOMATON_LOGS_CLUSTER=hub OCTOMATON_LOGS_LOCATION=me-west1-a
+export OCTOMATON_LOGS_VIEW=projects/my-project/locations/global/buckets/_Default/views/_Default \
+  OCTOMATON_LOGS_CLUSTER=my-cluster OCTOMATON_LOGS_LOCATION=me-west1-a
 go run ./cmd/octomaton-logs
 ```
 
