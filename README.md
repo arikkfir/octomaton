@@ -788,7 +788,7 @@ services. The layering itself is tested by `internal/architecture`, which fails 
 
 Octomaton is released two ways, both from `main`
 ([design](docs/octomaton/designs/releases.mdx)). Its source lives on cobranch.app, in
-[`kfirs/octomaton`](https://cobranch.app/kfirs/octomaton), and GitHub's `arikkfir-org/octomaton` is a read-only mirror
+[`kfirs/octomaton`](https://cobranch.app/kfirs/octomaton), and GitHub's `arikkfir/octomaton` is a read-only mirror
 of it ([design](docs/octomaton/designs/repository.mdx)). Cobranch's jobs in `cobranch.yaml`
 check every branch push before the merge (`deploy/` rendered and validated, vet, race tests, build, the images'
 build, the pages' links), and its deliveries publish `docs/` to the hub's docs site from `main`, and the images.
