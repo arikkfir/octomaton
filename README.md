@@ -821,3 +821,10 @@ gcloud auth configure-docker me-west1-docker.pkg.dev
 git clone https://git.cobranch.app/kfirs/octomaton.git && cd octomaton
 make image
 ```
+
+## License
+
+Octomaton is copyright © 2026 [Arik Kfir](https://arikkfir.dev) ([KFIRS](https://kfirs.com)), and licensed under the
+[GNU Affero General Public License, version 3](LICENSE). Whoever passes on Octomaton, or a work based on it, keeps the
+author's attribution in [`NOTICE`](NOTICE), and whoever lets others use a modified Octomaton over a network offers them
+its source.

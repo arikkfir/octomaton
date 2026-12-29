@@ -10,7 +10,8 @@
   a customer, a vendor or a person, nor their repositories, hosts, Apps or tickets. Describe a need by its use, another
   installation as a second host, a person by their role, and use placeholder logins (`octocat`, `alice`) in examples
   and tests. The hub's former installation (`kfirs/infra`) and its registry stay named, as the rules below name them, and so
-  does what a design's history already names, such as `tooling`.
+  does what a design's history already names, such as `tooling`, and the copyright holder in `NOTICE` and in the README's
+  "License".
 - The only repository files Octomaton reads are the root `.octomaton.yaml` (the repository's own, and its owner's
   organization repository's), the PipelineRun files they reference, and the Pipeline, Task and StepAction files a
   PipelineRun references by name beside it (`<name>.pipeline.yaml`, `<name>.task.yaml`, `<name>.step.yaml`), which
