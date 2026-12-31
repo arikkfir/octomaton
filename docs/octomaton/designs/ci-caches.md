@@ -1,6 +1,6 @@
 # CI caches
 
-**Superseded 2026-12-22**: pipelines `ci` and `main` and their Tekton files are gone, and nothing writes or reads these caches. [ENG-560](https://linear.app/arikkfir/issue/ENG-560) removed their bucket, its grants and ServiceAccounts `ci-octomaton-release` and `ci-octomaton-ci` from `kfirs/infra`. Jobs of `cobranch.yaml` check and build Octomaton, without a cache for now ([where the source lives](repository.mdx)). The page stays as the record of what they did.
+**Superseded 2026-12-22**: pipelines `ci` and `main` and their Tekton files are gone, and nothing writes or reads these caches. [KFIRS-560](https://cobranch.app/kfirs/issues/KFIRS-560) removed their bucket, its grants and ServiceAccounts `ci-octomaton-release` and `ci-octomaton-ci` from `kfirs/infra`. Jobs of `cobranch.yaml` check and build Octomaton, without a cache for now ([where the source lives](repository.mdx)). The page stays as the record of what they did.
 
 **Decision**: Octomaton's own pipelines keep Go's module and build caches in bucket `arikkfir-octomaton-ci-cache`, one
 archive per cache. `main`, on every push to `main`, restores `main`'s cache, builds and publishes the images with it,
@@ -8,7 +8,7 @@ builds what `ci` compiles, then saves `main`'s cache. `ci` restores its pull req
 pull request has none, and saves the pull request's own, under `pull-requests/<number>/`; a merge group's run restores
 `main`'s and saves nothing. Only `main` writes `main`'s cache, so no branch can change what `main` builds the images
 from, and a pull request's next run starts from what its last one compiled. Tracked in
-[ENG-184](https://linear.app/arikkfir/issue/ENG-184), delivered by
+[KFIRS-184](https://cobranch.app/kfirs/issues/KFIRS-184), delivered by
 [octomaton#54](https://cobranch.app/kfirs/octomaton/commit/3a47b739db1e76042377ee6a34e8d96fba4913d1). Fin's CI cache works the same way, except that its pull requests
 save nothing ([Fin's CI cache](../../fin/designs/ci-caches.md)).
 

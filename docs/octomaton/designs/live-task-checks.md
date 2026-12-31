@@ -3,8 +3,8 @@
 A running task can tell its own check how it is going: a long test suite shows its counts and its first failures
 while it runs, not only when it ends. The task prints a line to its log, and the leader, which already reads tenant
 pods' logs for failed steps, writes the text to that task's check. Nothing new is granted: no credential, endpoint or
-cluster permission. Linear: [ENG-206](https://linear.app/arikkfir/issue/ENG-206), and
-[ENG-205](https://linear.app/arikkfir/issue/ENG-205) for the token it makes unnecessary; pull request:
+cluster permission. Issue: [KFIRS-206](https://cobranch.app/kfirs/issues/KFIRS-206), and
+[KFIRS-205](https://cobranch.app/kfirs/issues/KFIRS-205) for the token it makes unnecessary; pull request:
 [#60](https://cobranch.app/kfirs/octomaton/commit/87b08a077a39fa56d0985ba2dc7db377202cb4ac).
 
 ## Context
@@ -14,7 +14,7 @@ cluster permission. Linear: [ENG-206](https://linear.app/arikkfir/issue/ENG-206)
   A suite that runs for most of an hour, as one long step, showed nothing for most of an hour.
 - The way around it was a token that writes checks, handed to the task with its check's ID. Such a token can rewrite
   every check the App wrote on the repository, required ones included, and Octomaton granted one even to definitions
-  read at the commit under test. [ENG-205](https://linear.app/arikkfir/issue/ENG-205) refuses that now; this design is
+  read at the commit under test. [KFIRS-205](https://cobranch.app/kfirs/issues/KFIRS-205) refuses that now; this design is
   what such a task does instead.
 
 ## Design

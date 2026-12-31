@@ -53,7 +53,7 @@ flowchart LR
 
 | Decision | Why | Rejected |
 | --- | --- | --- |
-| Images and versions move to Cobranch's deliveries | The owner wants `cobranch.yaml` alone to publish Octomaton. Hosts see the same registry, names and tags. Versions followed the images once Cobranch delivered pushed tags ([ENG-556](https://linear.app/arikkfir/issue/ENG-556)) | Keeping both on the mirror, as the move first did: Octomaton's pipelines would outlive its pull requests |
+| Images and versions move to Cobranch's deliveries | The owner wants `cobranch.yaml` alone to publish Octomaton. Hosts see the same registry, names and tags. Versions followed the images once Cobranch delivered pushed tags ([KFIRS-556](https://cobranch.app/kfirs/issues/KFIRS-556)) | Keeping both on the mirror, as the move first did: Octomaton's pipelines would outlive its pull requests |
 | `.ko.yaml` pins the base image's digest | Two builds of one commit with the same Go and ko, such as the merge queue's and a rebuild, then make one image. It doesn't make builds agree across toolchains: ko's compression follows the Go version ko was built with, so the old pipeline's images held the same files under other digests | A floating base tag: the tag's digest could move with whichever build ran last |
 | The job builds, the delivery only copies | The image that reaches the registry is the one the merge queue's job built, and the job holds no credential | A job that pushes: it would run the repository's code with the registry's credentials |
 | Branch checks move to Cobranch jobs | A mirror gets no pull requests, so `.octomaton.yaml`'s `ci` never runs. The jobs run what `ci` ran. Cobranch merges only a branch that holds `main`'s tip, so the jobs checked what `main` gets, as the merge queue's run did | Checking only `main` after the merge |
@@ -85,7 +85,7 @@ flowchart LR
 4. `kfirs/infra`, root `github`: GitHub's `octomaton` becomes a mirror.
 5. The mirror added in `kfirs/octomaton`'s settings, and checked in sync.
 6. 2026-12-22: Cobranch's deliveries publish the images, then the versions; `.octomaton.yaml` and `.tekton/` are
-   deleted ([ENG-558](https://linear.app/arikkfir/issue/ENG-558), [ENG-559](https://linear.app/arikkfir/issue/ENG-559)).
+   deleted ([KFIRS-558](https://cobranch.app/kfirs/issues/KFIRS-558), [KFIRS-559](https://cobranch.app/kfirs/issues/KFIRS-559)).
 
 ## Open questions
 

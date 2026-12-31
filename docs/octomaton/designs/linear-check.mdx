@@ -3,7 +3,7 @@ title: "Checks that read the pull request itself"
 description: Organization pipelines may mount Secrets on any trigger, and a pull request's edits and labels run pipelines again at the same commit.
 ---
 
-Some checks decide from the pull request itself, not from its code. The example here is check `Linear`, which asks Linear whether an issue is linked to the pull request, and lets a label excuse it. Octomaton gives such a check two things. An organization pipeline may mount Secrets and ask for a token for every repository whatever triggers it, since Octomaton never reads one at a pull request's head. And a pull request's `edited`, `labeled` and `unlabeled` run the pipelines that list them again at the same commit. Linear: [ENG-128](https://linear.app/arikkfir/issue/ENG-128).
+Some checks decide from the pull request itself, not from its code. The example here is check `Linear`, which asks Linear whether an issue is linked to the pull request, and lets a label excuse it. Octomaton gives such a check two things. An organization pipeline may mount Secrets and ask for a token for every repository whatever triggers it, since Octomaton never reads one at a pull request's head. And a pull request's `edited`, `labeled` and `unlabeled` run the pipelines that list them again at the same commit. Issue: [KFIRS-128](https://cobranch.app/kfirs/issues/KFIRS-128).
 
 ## Context
 

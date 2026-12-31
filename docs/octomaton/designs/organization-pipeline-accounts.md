@@ -4,7 +4,7 @@
 organization pipelines that may use it whatever their run's branch or tag. Like `octomaton.dev/branches` and
 `octomaton.dev/tags`, it is an allow-list on the identity, set by the cluster's owner: a ServiceAccount carrying any of
 the three is restricted, and a run that names it goes through when one of them admits it. A repository's own pipeline
-never matches it. Linear: [ENG-211](https://linear.app/arikkfir/issue/ENG-211).
+never matches it. Issue: [KFIRS-211](https://cobranch.app/kfirs/issues/KFIRS-211).
 
 ## Context
 
