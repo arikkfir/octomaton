@@ -4,7 +4,7 @@ A pipeline can run when a pull request is closed or becomes a draft, and when a 
 moments a pull request's environment, or a queue entry's, is torn down. A pull request that comes back (reopened, or
 ready again for a pipeline that skips drafts) runs its pipelines again at the same commit, so whatever the teardown
 removed comes back too. Templates can tell a merge from an abandonment, why a merge group was destroyed, and which
-pull request it was for. Linear: [ENG-190](https://linear.app/arikkfir/issue/ENG-190); pull request:
+pull request it was for. Issue: [KFIRS-190](https://cobranch.app/kfirs/issues/KFIRS-190); pull request:
 [#59](https://cobranch.app/kfirs/octomaton/commit/5c2774f671a175e230763ccfab6f69b9669e27f4).
 
 ## Context

@@ -3,7 +3,7 @@ title: "A failed run never ends: its retry waits for a volume until the run is c
 description: Tekton never stops the sidecars of a retried attempt, so a task with retries, a sidecar and a ReadWriteOnce workspace can hang.
 ---
 
-**Status**: 🟢 avoided by using `disruptions.reruns` instead of Tekton's `retries`; Tekton itself still behaves so · **Seen in**: an organization pipeline that reviews pull requests (check `AI Review`), on the hub's Tekton v1.15.0 · **Since**: the pipeline's task got a sidecar and a retry (October 2026) · **Issue**: [ENG-240](https://linear.app/arikkfir/issue/ENG-240)
+**Status**: 🟢 avoided by using `disruptions.reruns` instead of Tekton's `retries`; Tekton itself still behaves so · **Seen in**: an organization pipeline that reviews pull requests (check `AI Review`), on the hub's Tekton v1.15.0 · **Since**: the pipeline's task got a sidecar and a retry (October 2026) · **Issue**: [KFIRS-240](https://cobranch.app/kfirs/issues/KFIRS-240)
 
 ## 🎯 TL;DR
 
@@ -66,4 +66,4 @@ High: the events show the retry's pod waiting on the failed pod's claim, and Tek
 
 ## 🏁 Outcome
 
-The review pipeline dropped `retries: 1` for `disruptions: {reruns: 1}` ([ENG-240](https://linear.app/arikkfir/issue/ENG-240)): a failure ends its run at once, with the error on the check. The [README](https://cobranch.app/kfirs/octomaton/blob/main/README.md#user-content-check-runs) says so to every pipeline.
+The review pipeline dropped `retries: 1` for `disruptions: {reruns: 1}` ([KFIRS-240](https://cobranch.app/kfirs/issues/KFIRS-240)): a failure ends its run at once, with the error on the check. The [README](https://cobranch.app/kfirs/octomaton/blob/main/README.md#user-content-check-runs) says so to every pipeline.

@@ -7,7 +7,7 @@ PipelineRun references, also inside base64, and anything shaped like a well-know
 failure message it removes credential shapes only. When it can't read a Secret, it withholds the logs, results and
 task messages instead of posting them unredacted, and still concludes the check; for a live task check it reads
 nothing, and the check keeps the text it has. Ticket:
-[ENG-47](https://linear.app/arikkfir/issue/ENG-47). Pull request:
+[KFIRS-47](https://cobranch.app/kfirs/issues/KFIRS-47). Pull request:
 [octomaton#17](https://cobranch.app/kfirs/octomaton/commit/d15dc5ea7a6e0c8a748f8ff87184f9e5f42c6f89).
 
 ## Context
